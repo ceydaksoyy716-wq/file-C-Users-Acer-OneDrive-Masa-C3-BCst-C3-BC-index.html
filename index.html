@@ -1,0 +1,314 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Yeni Yıl 🎄</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(circle at top, #fff0f3, transparent 40%),
+                linear-gradient(135deg, #ff758c, #ff7eb3);
+
+            padding: 20px;
+        }
+
+        .kutu {
+            width: 100%;
+            max-width: 500px;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            padding: 35px 20px;
+            border-radius: 28px;
+
+            text-align: center;
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.25);
+
+            position: relative;
+            z-index: 10;
+        }
+
+        .baslik {
+            font-size: clamp(28px, 8vw, 40px);
+            margin-bottom: 25px;
+        }
+
+        .soru {
+            font-size: clamp(21px, 6vw, 30px);
+            line-height: 1.4;
+
+            color: #333;
+
+            margin-bottom: 30px;
+        }
+
+        .butonlar {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        button {
+            width: 100%;
+            min-height: 65px;
+
+            border: none;
+            border-radius: 18px;
+
+            font-size: 22px;
+            font-weight: bold;
+
+            color: white;
+
+            cursor: pointer;
+
+            transition: transform 0.15s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #evet {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            box-shadow: 0 7px 20px rgba(255, 65, 108, 0.4);
+        }
+
+        #hayir {
+            background: #555;
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #sonuc {
+            margin-top: 25px;
+
+            font-size: clamp(20px, 5vw, 27px);
+            font-weight: bold;
+
+            color: #d6336c;
+
+            line-height: 1.4;
+        }
+
+        /* KALPLER */
+
+        .kalp {
+            position: fixed;
+
+            bottom: -50px;
+
+            font-size: 30px;
+
+            pointer-events: none;
+
+            z-index: 5;
+
+            animation: kalpYuksel 4s linear forwards;
+        }
+
+        @keyframes kalpYuksel {
+
+            0% {
+                transform:
+                    translateY(0)
+                    scale(0.5)
+                    rotate(0deg);
+
+                opacity: 1;
+            }
+
+            100% {
+                transform:
+                    translateY(-110vh)
+                    scale(1.5)
+                    rotate(360deg);
+
+                opacity: 0;
+            }
+        }
+
+        /* AĞLAYAN EMOJİ */
+
+        .aglayan {
+            position: fixed;
+
+            font-size: 55px;
+
+            pointer-events: none;
+
+            z-index: 20;
+
+            animation: agla 2s ease-out forwards;
+        }
+
+        @keyframes agla {
+
+            0% {
+                transform: scale(0.2);
+                opacity: 0;
+            }
+
+            30% {
+                transform: scale(1.5);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* TELEFONLAR İÇİN */
+
+        @media (max-width: 400px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .kutu {
+                padding: 30px 18px;
+                border-radius: 24px;
+            }
+
+            .soru {
+                font-size: 22px;
+            }
+
+            button {
+                min-height: 60px;
+                font-size: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="kutu">
+
+        <div class="baslik">
+            🎄✨ Yeni Yıl ✨🎄
+        </div>
+
+        <div class="soru">
+            Yeni yılda beni de aranızda
+            görmek ister misiniz? ❤️
+        </div>
+
+        <div class="butonlar">
+
+            <button id="evet" onclick="evetTikla()">
+                EVET ❤️
+            </button>
+
+            <button id="hayir" onclick="hayirTikla()">
+                HAYIR 😢
+            </button>
+
+        </div>
+
+        <div id="sonuc"></div>
+
+    </div>
+
+
+    <script>
+
+        function evetTikla() {
+
+            document.getElementById("sonuc").innerHTML =
+                "Yaşasın! 🥰❤️<br>Sizinle olmak için sabırsızlanıyorum!";
+
+            for (let i = 0; i < 50; i++) {
+
+                let kalp = document.createElement("div");
+
+                kalp.className = "kalp";
+
+                kalp.innerHTML =
+                    Math.random() > 0.5 ? "❤️" : "💕";
+
+                kalp.style.left =
+                    Math.random() * 100 + "vw";
+
+                kalp.style.animationDuration =
+                    (2.5 + Math.random() * 3) + "s";
+
+                kalp.style.fontSize =
+                    (20 + Math.random() * 30) + "px";
+
+                document.body.appendChild(kalp);
+
+                setTimeout(function() {
+                    kalp.remove();
+                }, 6000);
+
+            }
+        }
+
+
+        function hayirTikla() {
+
+            document.getElementById("sonuc").innerHTML =
+                "Ama ben de gelmek istiyordum... 😭💔";
+
+            for (let i = 0; i < 15; i++) {
+
+                let emoji =
+                    document.createElement("div");
+
+                emoji.className = "aglayan";
+
+                emoji.innerHTML = "😭";
+
+                emoji.style.left =
+                    Math.random() * 85 + "vw";
+
+                emoji.style.top =
+                    Math.random() * 80 + "vh";
+
+                emoji.style.fontSize =
+                    (35 + Math.random() * 35) + "px";
+
+                document.body.appendChild(emoji);
+
+                setTimeout(function() {
+                    emoji.remove();
+                }, 2000);
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>
+```
